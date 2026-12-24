@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="A little Christmas surprise, made with love in Chicago.">
+  <title>A Christmas in Chicago ✨</title>
+  <style>
+    :root {
+      --gold: #f6d99a;
+      --cream: #fff7e9;
+      --ink: #342b25;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      color: var(--cream);
+      background: #101b2b;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    button { font: inherit; }
+    .scene {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background: #101b2b;
+    }
+    .photo {
+      position: absolute;
+      inset: -2%;
+      z-index: -5;
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transform: scale(1.035);
+      transition: opacity 2.5s ease;
+      animation: slow-pan 24s ease-in-out infinite alternate;
+    }
+    .photo.active { opacity: 1; }
+    @keyframes slow-pan {
+      from { transform: scale(1.035) translate3d(-.4%, 0, 0); }
+      to { transform: scale(1.13) translate3d(.5%, -1%, 0); }
+    }
+    .veil {
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      background:
+        linear-gradient(180deg, rgba(5,12,23,.25) 0%, rgba(7,14,24,.12) 35%, rgba(7,12,20,.52) 72%, rgba(5,10,18,.72) 100%),
+        radial-gradient(ellipse at 50% 44%, rgba(255,190,96,.10), transparent 52%);
+    }
+    .topline {
+      position: absolute;
+      z-index: 4;
+      top: clamp(18px, 3vh, 34px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 30px);
+      text-align: center;
+      color: rgba(255,247,233,.9);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      font: 10px/1.5 Arial, sans-serif;
+      text-shadow: 0 2px 16px #000;
+    }
+    .tree-wrap {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: clamp(75px, 10vh, 120px);
+      transform: translateX(-50%);
+      width: min(66vw, 660px);
+      height: min(78vh, 780px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 35px rgba(0,0,0,.48));
+    }
+    .tree {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .tree-glow {
+      position: absolute;
+      bottom: 2%;
+      left: 50%;
+      width: 70%;
+      height: 13%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(255,190,91,.3);
+      filter: blur(38px);
+    }
+    .star {
+      transform-origin: 400px 40px;
+      animation: star-glow 3.5s ease-in-out infinite;
+    }
+    @keyframes star-glow {
+      0%,100% { opacity: .85; filter: drop-shadow(0 0 7px #ffe7a8); }
+      50% { opacity: 1; filter: drop-shadow(0 0 20px #ffe7a8); }
+    }
+    .snow {
+      position: absolute;
+      z-index: 3;
+      inset: -10vh 0 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -12px;
+      left: var(--x);
+      width: var(--s);
+      height: var(--s);
+      border-radius: 50%;
+      background: rgba(255,255,255,var(--a));
+      box-shadow: 0 0 8px rgba(255,255,255,.35);
+      animation: fall var(--d) linear var(--delay) infinite;
+    }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 115vh, 0); }
+    }
+    .letter {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: clamp(16px, 3.2vh, 34px);
+      transform: translateX(-50%);
+      width: min(560px, calc(100% - 34px));
+      max-height: min(39vh, 340px);
+      overflow: auto;
+      padding: clamp(17px, 2.3vw, 25px) clamp(20px, 3vw, 34px);
+      border: 1px solid rgba(255,231,190,.7);
+      border-radius: 18px;
+      color: var(--ink);
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255,249,237,.94), rgba(244,228,202,.88));
+      box-shadow: 0 15px 55px rgba(0,0,0,.34), inset 0 0 28px rgba(255,255,255,.48);
+      backdrop-filter: blur(12px);
+      scrollbar-width: thin;
+    }
+    .letter-kicker {
+      margin: 0 0 7px;
+      color: #927047;
+      font: 9px/1.4 Arial, sans-serif;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .letter h1 {
+      margin: 0 0 10px;
+      color: #59432d;
+      font-size: clamp(22px, 3.2vw, 31px);
+      font-weight: normal;
+      font-style: italic;
+    }
+    .letter p {
+      margin: 0 auto;
+      max-width: 440px;
+      color: #645342;
+      font-size: clamp(12px, 1.35vw, 14px);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .signature {
+      margin-top: 11px !important;
+      color: #896a43 !important;
+      font-style: italic;
+    }
+    .sound {
+      position: absolute;
+      z-index: 7;
+      top: 18px;
+      right: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,239,210,.38);
+      border-radius: 999px;
+      color: #fff8e9;
+      background: rgba(8,16,28,.34);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .06em;
+    }
+    .sound:hover { background: rgba(8,16,28,.58); }
+    .sound-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #d9b879; box-shadow: 0 0 9px #f5d99a;
+    }
+    .enter {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(rgba(7,14,24,.64), rgba(7,14,24,.82)),
+        url("https://images.unsplash.com/photo-1701624978078-f27f826907d4?auto=format&fit=crop&w=2200&q=85") center/cover;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+    .enter.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .enter-card {
+      width: min(480px, 100%);
+      padding: 42px 28px;
+      text-align: center;
+      border: 1px solid rgba(255,229,184,.42);
+      border-radius: 22px;
+      background: rgba(8,17,29,.52);
+      box-shadow: 0 20px 80px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+    }
+    .enter-card .eyebrow {
+      color: #f3d49b;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+    .enter-card h2 {
+      margin: 15px 0 10px;
+      color: #fff5e4;
+      font-size: clamp(32px, 7vw, 48px);
+      font-weight: normal;
+      font-style: italic;
+    }
+    .enter-card p {
+      margin: 0 auto 24px;
+      max-width: 320px;
+      color: rgba(255,247,233,.82);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .enter-button {
+      padding: 13px 24px;
+      border: 1px solid #e8c98e;
+      border-radius: 999px;
+      color: #3f3022;
+      background: linear-gradient(135deg, #f7e4bd, #d9b77c);
+      box-shadow: 0 5px 24px rgba(218,178,111,.2);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .enter-button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(218,178,111,.34); }
+    .credit {
+      position: absolute;
+      z-index: 4;
+      right: 14px;
+      bottom: 9px;
+      color: rgba(255,255,255,.62);
+      font: 9px Arial, sans-serif;
+      text-shadow: 0 1px 5px #000;
+    }
+    .credit a { color: inherit; }
+    @media (max-width: 650px) {
+      .topline { top: 19px; font-size: 8px; letter-spacing: .18em; }
+      .sound { top: 48px; right: 12px; padding: 8px 10px; }
+      .tree-wrap { width: min(112vw, 580px); height: 67vh; bottom: 105px; }
+      .letter { bottom: 14px; width: calc(100% - 24px); max-height: 34vh; padding: 14px 17px; border-radius: 15px; }
+      .letter h1 { font-size: 23px; margin-bottom: 6px; }
+      .letter p { font-size: 12px; line-height: 1.5; }
+      .signature { margin-top: 7px !important; }
+      .credit { display: none; }
+    }
+    @media (max-height: 650px) and (min-width: 651px) {
+      .tree-wrap { height: 70vh; bottom: 90px; }
+      .letter { max-height: 30vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .photo { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" aria-label="A Christmas scene in Chicago">
+    <div class="photo active" id="photoA"></div>
+    <div class="photo" id="photoB"></div>
+    <div class="veil"></div>
+
+    <div class="topline">A little Christmas, from Chicago with love</div>
+    <button class="sound" id="soundButton" type="button" aria-label="Toggle Christmas music">
+      <span class="sound-dot"></span><span id="soundLabel">Sound on</span>
+    </button>
+
+    <div class="tree-wrap" aria-hidden="true">
+      <div class="tree-glow"></div>
+      <svg class="tree" viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="needles" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#315d49"/>
+            <stop offset=".48" stop-color="#174332"/>
+            <stop offset="1" stop-color="#092a25"/>
+          </linearGradient>
+          <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#4b2c1b"/><stop offset=".5" stop-color="#9b6740"/><stop offset="1" stop-color="#3b241a"/>
+          </linearGradient>
+          <radialGradient id="ornGold"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e8bd65"/><stop offset="1" stop-color="#9b6129"/></radialGradient>
+          <radialGradient id="ornRed"><stop stop-color="#ffd4bd"/><stop offset=".4" stop-color="#b94a3e"/><stop offset="1" stop-color="#64252b"/></radialGradient>
+          <filter id="lightBlur"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <!-- soft halo behind the tree -->
+        <ellipse cx="400" cy="825" rx="265" ry="30" fill="#f4bd67" opacity=".17" filter="url(#lightBlur)"/>
+        <!-- trunk -->
+        <path d="M350 690 L450 690 L475 870 L325 870 Z" fill="url(#trunk)"/>
+        <!-- layered evergreen branches -->
+        <path d="M400 54 L285 260 L330 250 L205 420 L270 404 L115 590 L300 560 L245 690 L555 690 L500 560 L685 590 L530 404 L595 420 L470 250 L515 260 Z" fill="url(#needles)" stroke="#52745a" stroke-opacity=".35" stroke-width="5"/>
+        <path d="M400 110 L330 260 L365 250 L260 420 L325 405 L190 575 L330 552 L280 675 L400 642 L520 675 L470 552 L610 575 L475 405 L540 420 L435 250 L470 260 Z" fill="#28543d" opacity=".78"/>
+        <path d="M400 185 L350 300 L375 292 L300 430 L350 418 L245 555 L350 535 L315 645 L400 610 L485 645 L450 535 L555 555 L450 418 L500 430 L425 292 L450 300 Z" fill="#1c4937" opacity=".85"/>
+        <!-- garland -->
+        <path d="M335 255 C470 285 510 330 315 390 S270 475 495 515 S520 595 305 630" fill="none" stroke="#d7b36b" stroke-width="5" opacity=".8"/>
+        <path d="M335 255 C470 285 510 330 315 390 S270 475 495 515 S520 595 305 630" fill="none" stroke="#fff0bf" stroke-width="2" opacity=".5"/>
+        <!-- star -->
+        <g class="star">
+          <path d="M400 4 L416 31 L447 35 L424 56 L430 87 L400 72 L370 87 L376 56 L353 35 L384 31 Z" fill="#ffe6a1" stroke="#fff5d7" stroke-width="3"/>
+        </g>
+        <!-- ornaments -->
+        <g stroke="#f7e6bf" stroke-opacity=".55" stroke-width="2">
+          <circle cx="355" cy="300" r="14" fill="url(#ornRed)"/>
+          <circle cx="455" cy="330" r="17" fill="url(#ornGold)"/>
+          <circle cx="290" cy="445" r="16" fill="url(#ornGold)"/>
+          <circle cx="515" cy="450" r="17" fill="url(#ornRed)"/>
+          <circle cx="375" cy="475" r="19" fill="url(#ornRed)"/>
+          <circle cx="435" cy="565" r="18" fill="url(#ornGold)"/>
+          <circle cx="260" cy="570" r="14" fill="url(#ornRed)"/>
+          <circle cx="555" cy="580" r="15" fill="url(#ornGold)"/>
+          <circle cx="335" cy="640" r="18" fill="url(#ornGold)"/>
+          <circle cx="475" cy="660" r="16" fill="url(#ornRed)"/>
+          <circle cx="400" cy="390" r="12" fill="url(#ornGold)"/>
+        </g>
+        <!-- tiny warm lights -->
+        <g fill="#ffe5a1">
+          <circle cx="398" cy="155" r="5"/><circle cx="345" cy="220" r="5"/><circle cx="460" cy="245" r="5"/>
+          <circle cx="300" cy="335" r="5"/><circle cx="500" cy="375" r="5"/><circle cx="390" cy="335" r="5"/>
+          <circle cx="245" cy="485" r="5"/><circle cx="555" cy="500" r="5"/><circle cx="340" cy="535" r="5"/>
+          <circle cx="465" cy="475" r="5"/><circle cx="400" cy="590" r="5"/><circle cx="300" cy="620" r="5"/>
+          <circle cx="520" cy="625" r="5"/><circle cx="375" cy="690" r="5"/><circle cx="450" cy="700" r="5"/>
+        </g>
+        <g fill="#fff2c6" opacity=".65" filter="url(#lightBlur)">
+          <circle cx="398" cy="155" r="8"/><circle cx="345" cy="220" r="8"/><circle cx="460" cy="245" r="8"/>
+          <circle cx="300" cy="335" r="8"/><circle cx="500" cy="375" r="8"/><circle cx="245" cy="485" r="8"/>
+          <circle cx="555" cy="500" r="8"/><circle cx="400" cy="590" r="8"/><circle cx="450" cy="700" r="8"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <section class="letter" aria-label="Christmas letter">
+      <p class="letter-kicker">December 25 · With all my love</p>
+      <h1>Merry Christmas, my love ♡</h1>
+      <p id="letterText">Merry Christmas, my love.
+
+It's hard to put into words just how much you've come to mean to me. Somewhere along the way, you grew from someone I simply enjoyed talking to into someone who holds an incredibly meaningful place in my life. You've become someone I cherish, someone I look forward to every day, and someone I cannot imagine my life without.
+
+You're my first, my only, and the person I want to make a lifetime of memories with. I never knew that someone could become so special to me, but you have. And if there's one thing I hope you never doubt, it's how deeply I love you.
+
+I want you to know that you're the love of my life. Not just for today, not just for this Christmas, but for all the days that follow. No matter how many miles separate us, or how many winters pass before we can spend them side by side, my heart will always find its way back to you.
+
+You are forever mine, and I am forever yours. ❤️
+
+I hope this little Christmas surprise reminds you that even from across the distance, there's someone who loves you more than words can properly express.</p>
+      <p class="signature">With all my love,<br>Your one and only. ♡</p>
+    </section>
+
+    <div class="credit">
+      Chicago photographs:
+      <a href="https://unsplash.com/photos/a-lighted-christmas-tree-in-a-city-at-night-SqVBZdVTmbk" target="_blank" rel="noreferrer">Vincent Y</a> ·
+      <a href="https://unsplash.com/photos/vibrant-chicago-cityscape-at-night-with-illuminated-buildings-and-river-Y8UwVP3TrtI" target="_blank" rel="noreferrer">Bob Brewer</a> ·
+      <a href="https://unsplash.com/photos/city-skyline-during-night-time-PfNIqo0hAQU" target="_blank" rel="noreferrer">Benjamin R.</a>
+    </div>
+  </main>
+
+  <div class="enter" id="welcome">
+    <div class="enter-card">
+      <div class="eyebrow">A little surprise for you</div>
+      <h2>Christmas in Chicago</h2>
+      <p>Somewhere beneath the city lights, I made a little place just for you.</p>
+      <button class="enter-button" id="enterButton" type="button">Enter Christmas ✨</button>
+    </div>
+  </div>
+
+  <script>
+    // Real Chicago photographs. The tree remains as a separate foreground centerpiece.
+    const photos = [
+      "https://images.unsplash.com/photo-1701624978078-f27f826907d4?auto=format&fit=crop&w=2400&q=85",
+      "https://images.unsplash.com/photo-1784725557980-b3fbd85fa15c?auto=format&fit=crop&w=2400&q=85",
+      "https://images.unsplash.com/photo-1592959609817-2ab7117eceee?auto=format&fit=crop&w=2400&q=85",
+      "https://images.unsplash.com/photo-1737061676948-891995f6bd17?auto=format&fit=crop&w=2400&q=85"
+    ];
+    const photoA = document.getElementById("photoA");
+    const photoB = document.getElementById("photoB");
+    let current = 0;
+    let showingA = true;
+
+    photos.forEach(src => { const img = new Image(); img.src = src; });
+    photoA.style.backgroundImage = `url("${photos[0]}")`;
+
+    function changePhoto() {
+      current = (current + 1) % photos.length;
+      const next = showingA ? photoB : photoA;
+      const previous = showingA ? photoA : photoB;
+      next.style.backgroundImage = `url("${photos[current]}")`;
+      next.classList.add("active");
+      previous.classList.remove("active");
+      showingA = !showingA;
+    }
+    setInterval(changePhoto, 10500);
+
+    // Create a gentle snowfall layer.
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 75; i++) {
+      const flake = document.createElement("i");
+      flake.className = "flake";
+      flake.style.setProperty("--x", `${Math.random() * 100}%`);
+      flake.style.setProperty("--s", `${2 + Math.random() * 4}px`);
+      flake.style.setProperty("--a", `${.25 + Math.random() * .65}`);
+      flake.style.setProperty("--d", `${8 + Math.random() * 14}s`);
+      flake.style.setProperty("--delay", `${-Math.random() * 20}s`);
+      flake.style.setProperty("--drift", `${-45 + Math.random() * 90}px`);
+      snow.appendChild(flake);
+    }
+
+    // Original, softly layered bell/piano-like ambient music made with Web Audio.
+    // Audio starts only after the visitor presses Enter, as browsers block autoplay.
+    let audioContext = null;
+    let master = null;
+    let musicTimer = null;
+    let musicOn = false;
+    let noteIndex = 0;
+    const melody = [659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25,
+                    587.33, 587.33, 587.33, 659.25, 783.99, 783.99,
+                    659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25,
+                    659.25, 587.33, 587.33, 659.25, 587.33, 523.25];
+    function playNote(freq, start, duration, volume, type) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(start);
+      osc.stop(start + duration + 0.04);
+    }
+    function startMusic() {
+      if (musicOn) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioContext = audioContext || new AudioCtx();
+      if (audioContext.state === "suspended") audioContext.resume();
+      master = audioContext.createGain();
+      master.gain.value = 0.22;
+      master.connect(audioContext.destination);
+      musicOn = true;
+      noteIndex = 0;
+      const tick = () => {
+        if (!musicOn || !audioContext) return;
+        const now = audioContext.currentTime;
+        const freq = melody[noteIndex % melody.length];
+        playNote(freq, now, 1.25, 0.12, "sine");
+        playNote(freq * 2, now + .02, .85, 0.035, "triangle");
+        if (noteIndex % 4 === 0) {
+          const chords = [261.63, 329.63, 392.00, 293.66, 349.23, 440.00];
+          const base = chords[(Math.floor(noteIndex / 4) * 3) % chords.length];
+          playNote(base, now, 2.8, 0.025, "sine");
+          playNote(base * 1.5, now + .02, 2.4, 0.014, "sine");
+        }
+        noteIndex++;
+      };
+      tick();
+      musicTimer = setInterval(tick, 720);
+      document.getElementById("soundLabel").textContent = "Sound on";
+    }
+    function stopMusic() {
+      musicOn = false;
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+      if (master && audioContext) {
+        master.gain.setTargetAtTime(0.0001, audioContext.currentTime, .15);
+      }
+      document.getElementById("soundLabel").textContent = "Sound off";
+    }
+    document.getElementById("enterButton").addEventListener("click", () => {
+      document.getElementById("welcome").classList.add("hidden");
+      startMusic();
+    });
+    document.getElementById("soundButton").addEventListener("click", () => {
+      if (musicOn) stopMusic();
+      else startMusic();
+    });
+  </script>
+</body>
+</html>
